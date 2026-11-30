@@ -1,3 +1,4 @@
+import java.util.HashSet;
 import java.util.Set;
 
 public class Practice {
@@ -18,8 +19,22 @@ public class Practice {
      *         or an empty set if root is null
      */
     public static Set<Integer> allValues(TreeNode root) {
-        return null;
+        if (root == null) return new HashSet<>();
+
+        Set<Integer> values = new HashSet<>();
+        helperDFS(root, values);
+        return values;
     }
+
+    public static void helperDFS(TreeNode current, Set<Integer> result) {
+        if (current == null) return;
+
+        result.add(current.data);
+        helperDFS(current.left, result);
+        helperDFS(current.right, result);
+
+    }
+
 
     /**
      * Returns a set containing the values of every node in the tree that
