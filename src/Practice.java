@@ -22,17 +22,16 @@ public class Practice {
         if (root == null) return new HashSet<>();
 
         Set<Integer> values = new HashSet<>();
-        helperDFS(root, values);
+        helperDFS_AV(root, values);
         return values;
     }
 
-    public static void helperDFS(TreeNode current, Set<Integer> result) {
+    public static void helperDFS_AV(TreeNode current, Set<Integer> result) {
         if (current == null) return;
 
         result.add(current.data);
-        helperDFS(current.left, result);
-        helperDFS(current.right, result);
-
+        helperDFS_AV(current.left, result);
+        helperDFS_AV(current.right, result);
     }
 
 
@@ -56,7 +55,25 @@ public class Practice {
      *         or an empty set if there are none or root is null
      */
     public static Set<Integer> oneChildValues(TreeNode root) {
-        return null;
+        // LEFT OR RIGHT, ONE CHILD
+        if (root == null) return new HashSet<>();
+        Set<Integer> values = new HashSet<>();
+        helperDFS_OCV(root, values);
+        return values;
+    }
+
+    private static void helperDFS_OCV(TreeNode current, Set<Integer> result) {
+        if (current == null) return;
+        if (current.left != null && current.right == null) {
+            result.add(current.data);
+        }
+        
+        if (current.left == null && current.right != null) {
+            result.add(current.data);
+        }
+
+        helperDFS_OCV(current.left, result);
+        helperDFS_OCV(current.right, result);
     }
 
     /**
