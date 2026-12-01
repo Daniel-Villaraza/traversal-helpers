@@ -96,8 +96,24 @@ public class Practice {
      *         or 0 if there are none or root is null
      */
     public static int countUniqueEvens(TreeNode root) {
+        if (root == null) return 0;
+
+        int count = 0;
+        helperDFS_CUE(root, count);
+
         return 0;
     }
+
+    private static void helperDFS_CUE(TreeNode current, int count) {
+        if (current == null) return;
+        if (current.data % 2 == 0) {
+            count++;
+        }
+
+        helperDFS_CUE(current.left, count);
+        helperDFS_CUE(current.right, count);
+    }
+    
 
     /**
      * Returns whether any value appears in more than one node of the tree.
