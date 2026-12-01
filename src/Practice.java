@@ -1,5 +1,7 @@
 import java.util.HashSet;
 import java.util.Set;
+import java.util.Map;
+import java.util.HashMap;
 
 public class Practice {
 
@@ -99,19 +101,31 @@ public class Practice {
         if (root == null) return 0;
 
         int count = 0;
-        helperDFS_CUE(root, count);
-
-        return 0;
+        Map<Integer, Integer> numFrequencies = new HashMap<>();
+        return helperDFS_CUE(root, count, numFrequencies);
     }
 
-    private static void helperDFS_CUE(TreeNode current, int count) {
-        if (current == null) return;
-        if (current.data % 2 == 0) {
-            count++;
+    private static int helperDFS_CUE(TreeNode current, int count, Map<Integer, Integer> numFrequencies) {
+        if (current == null) return 0;
+
+        // count the number of times a number has appeared in the tree
+        if (numFrequencies.get(current.data) == null) {
+            numFrequencies.put(current.data, 1);
+        } else {
+            numFrequencies.put(current.data, numFrequencies.get(current.data) + 1);
         }
 
-        helperDFS_CUE(current.left, count);
-        helperDFS_CUE(current.right, count);
+        // if a number appeared more than once, return 0 (don't add to the count)
+        if (numFrequencies.get(current.data) > 1) {
+            return 0;
+        }
+
+        // if a number is odd, return 0 (don't add to the count)
+        if (current.data % 2 != 0) {
+            return 0;
+        }
+
+        return helperDFS_CUE(current.left, count, numFrequencies) + helperDFS_CUE(current.right, count, numFrequencies) + 1;
     }
     
 
