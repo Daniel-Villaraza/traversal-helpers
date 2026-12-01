@@ -1,5 +1,7 @@
+import java.util.HashMap;
 import java.util.HashSet;
 import java.util.Set;
+import java.util.Map;
 
 public class Practice {
 
@@ -138,6 +140,30 @@ public class Practice {
      *         false otherwise (including when root is null)
      */
     public static boolean hasRepeatedValue(TreeNode root) {
+        if (root == null) return false;
+
+        Map<Integer,Integer> numFrequency = new HashMap<>();
+        helperDFS_HRV(root, numFrequency);
+
+        for (int num : numFrequency.keySet()) {
+            if (numFrequency.get(num) > 1) {
+                return true;
+            }
+        }
+
         return false;
+    }
+
+    private static void helperDFS_HRV(TreeNode current, Map<Integer,Integer> numFrequency) {
+        if (current == null) return;
+
+        helperDFS_HRV(current.left, numFrequency);
+        helperDFS_HRV(current.right, numFrequency);
+
+        if (numFrequency.get(current.data) == null) {
+            numFrequency.put(current.data, 1);
+        } else {
+            numFrequency.put(current.data, numFrequency.get(current.data) + 1);    
+        }
     }
 }
