@@ -101,32 +101,29 @@ public class Practice {
         if (root == null) return 0;
 
         int count = 0;
-        Map<Integer, Integer> numFrequencies = new HashMap<>();
-        return helperDFS_CUE(root, count, numFrequencies);
+        Set<Integer> setOfNums = new HashSet<>();
+        setOfNums = helperDFS_CUE(root, setOfNums);
+
+        for (int number : setOfNums) {
+            if (number % 2 == 0) {
+                count++;
+            }
+        }
+
+        return count;
     }
 
-    private static int helperDFS_CUE(TreeNode current, int count, Map<Integer, Integer> numFrequencies) {
-        if (current == null) return 0;
+    private static Set<Integer> helperDFS_CUE(TreeNode current, Set<Integer> setOfNums) {
+        if (current == null) return new HashSet<>();
 
-        // count the number of times a number has appeared in the tree
-        if (numFrequencies.get(current.data) == null) {
-            numFrequencies.put(current.data, 1);
-        } else {
-            numFrequencies.put(current.data, numFrequencies.get(current.data) + 1);
-        }
+        helperDFS_CUE(current.left, setOfNums);
+        helperDFS_CUE(current.right, setOfNums);
+        setOfNums.add(current.data);
 
-        // if a number appeared more than once, return 0 (don't add to the count)
-        if (numFrequencies.get(current.data) > 1) {
-            return 0;
-        }
-
-        // if a number is odd, return 0 (don't add to the count)
-        if (current.data % 2 != 0) {
-            return 0;
-        }
-
-        return helperDFS_CUE(current.left, count, numFrequencies) + helperDFS_CUE(current.right, count, numFrequencies) + 1;
+        return setOfNums;
     }
+
+    
     
 
     /**
