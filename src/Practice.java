@@ -1,7 +1,5 @@
 import java.util.HashSet;
 import java.util.Set;
-import java.util.Map;
-import java.util.HashMap;
 
 public class Practice {
 
@@ -35,7 +33,6 @@ public class Practice {
         helperDFS_AV(current.left, result);
         helperDFS_AV(current.right, result);
     }
-
 
     /**
      * Returns a set containing the values of every node in the tree that
@@ -122,9 +119,6 @@ public class Practice {
 
         return setOfNums;
     }
-
-    
-    
 
     /**
      * Returns whether any value appears in more than one node of the tree.
