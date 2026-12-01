@@ -31,9 +31,9 @@ public class Practice {
     public static void helperDFS_AV(TreeNode current, Set<Integer> result) {
         if (current == null) return;
 
-        result.add(current.data);
         helperDFS_AV(current.left, result);
         helperDFS_AV(current.right, result);
+        result.add(current.data);
     }
 
     /**
@@ -65,6 +65,10 @@ public class Practice {
 
     private static void helperDFS_OCV(TreeNode current, Set<Integer> result) {
         if (current == null) return;
+
+        helperDFS_OCV(current.left, result);
+        helperDFS_OCV(current.right, result);
+
         if (current.left != null && current.right == null) {
             result.add(current.data);
         }
@@ -72,9 +76,6 @@ public class Practice {
         if (current.left == null && current.right != null) {
             result.add(current.data);
         }
-
-        helperDFS_OCV(current.left, result);
-        helperDFS_OCV(current.right, result);
     }
 
     /**
